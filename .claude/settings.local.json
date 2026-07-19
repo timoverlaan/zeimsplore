@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:mineraalverf.nl)",
+      "Bash(curl -sL -A \"Mozilla/5.0 \\(X11; Linux x86_64\\) AppleWebKit/537.36\" \"https://mineraalverf.nl/keim-verf/keim-binnenmuurverf/keim-innostar/\" -o page.html)",
+      "Bash(grep -oE '.{200}\\\\[\\\\{\"id\":\"[0-9]+\",\"name\"' page.html)",
+      "Bash(grep -oE '\\\\[\\\\{\"id\":\"[0-9]+\",\"name\"' page.html)",
+      "Bash(cd *)"
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEIM Color Explorer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>KEIM Color Explorer</h1>
+  <div class="header-actions">
+    <label class="btn" for="imgInput">Import image…</label>
+    <input type="file" id="imgInput" accept="image/*" hidden>
+    <button class="btn" id="randomBtn">Random color</button>
+    <span id="stats" class="stats"></span>
+  </div>
+</header>
+
+<div id="importPanel" class="import-panel" hidden>
+  <div class="import-head">
+    <span>Colours found in your image — pick one to start exploring.</span>
+    <label class="gran">Fewer
+      <input type="range" id="granularity" min="1" max="10" value="6">
+      More
+      <span id="granCount" class="count"></span>
+    </label>
+    <button class="btn ghost" id="closeImport">✕</button>
+  </div>
+  <div class="import-body">
+    <div class="import-image-wrap" id="importImageWrap">
+      <img id="importThumb" class="import-thumb" alt="Imported image">
+      <canvas id="importOverlay" class="import-overlay"></canvas>
+    </div>
+    <div class="import-side">
+      <span class="import-tip">Drag a rectangle on the image to sample colours from just that area.</span>
+      <div id="importSwatches" class="import-swatches"></div>
+    </div>
+  </div>
+</div>
+
+<nav class="breadcrumb-bar">
+  <button class="btn" id="backBtn" title="Step back">← Back</button>
+  <div id="breadcrumb" class="breadcrumb"></div>
+</nav>
+
+<main>
+  <!-- Selected color card -->
+  <section id="selectedCard" class="card selected-card">
+    <div id="selectedSwatch" class="big-swatch"></div>
+    <div class="selected-info">
+      <h2 id="selName">—</h2>
+      <table class="models">
+        <tr><th>HEX</th><td id="selHex">—</td></tr>
+        <tr><th>RGB</th><td id="selRgb">—</td></tr>
+        <tr><th>HSL</th><td id="selHsl">—</td></tr>
+        <tr><th>CMYK</th><td id="selCmyk">—</td></tr>
+        <tr><th>Lab</th><td id="selLab">—</td></tr>
+      </table>
+      <button class="btn save" id="saveBtn">★ Save color</button>
+    </div>
+  </section>
+
+  <!-- Explorer -->
+  <section class="card explorer">
+    <div class="explorer-head">
+      <div class="view-toggle" id="viewToggle">
+        <button class="vbtn active" data-view="list">List</button>
+        <button class="vbtn" data-view="wheel">Wheel</button>
+      </div>
+      <label class="sel" id="axisWrap">Explore by
+        <select id="axis"></select>
+      </label>
+      <label class="sel" id="wheelSpaceWrap" hidden>Space
+        <select id="wheelSpace">
+          <option value="hsv">HSV wheel</option>
+          <option value="lab">CIELAB a*b* plane</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="listView">
+      <div class="density-row">
+        <label class="gran">Fewer
+          <input type="range" id="density" min="1" max="10" value="6">
+          More
+        </label>
+        <span id="densityCount" class="count"></span>
+      </div>
+      <p id="modeHint" class="mode-hint"></p>
+      <div id="grid" class="swatch-grid"></div>
+    </div>
+
+    <div id="wheelView" hidden>
+      <div class="density-row">
+        <label class="gran">Dark
+          <input type="range" id="wheelLevel" min="2" max="98" value="60">
+          Light
+        </label>
+        <span id="wheelInfo" class="count"></span>
+      </div>
+      <p class="mode-hint">Click anywhere to snap to the nearest paint colour. Dots are nearby catalog colours; the white-ringed marker is your current colour.</p>
+      <div class="wheel-wrap"><canvas id="wheel" width="340" height="340"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Saved -->
+  <aside class="card saved">
+    <div class="saved-head">
+      <h3>Saved palette <span id="savedCount" class="count">(0)</span></h3>
+      <div class="saved-actions">
+        <button class="btn ghost" id="exportBtn">Export</button>
+        <button class="btn ghost" id="clearSavedBtn">Clear</button>
+      </div>
+    </div>
+    <div id="savedList" class="saved-list"></div>
+  </aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
